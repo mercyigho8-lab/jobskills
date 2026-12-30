@@ -26,6 +26,7 @@ pyarrow==26.0.1
 pydeck==0.9.4
 pyparsing==3.3.4
 python-dateutil==4.0.0
+python-dotenv==1.2.5
 python-multipart==0.0.37
 referencing==0.37.0
 requests==2.34.2
