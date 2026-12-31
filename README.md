@@ -1,30 +1,33 @@
 # Job Skills
 
-Which skills do data analyst job adverts mention? This project collects UK adverts from the Adzuna API and counts them.
+Which skills do UK data analyst and data scientist adverts mention?
 
-## Results (collected 31 December 2026)
+## Results (Adzuna API, collected 31 December 2026)
 
-183 adverts after removing duplicates.
+400 adverts collected, 347 after removing reposts.
 
 | Skill | Adverts | Share |
 |---|---|---|
-| SQL | 20 | 10.9% |
-| Python | 11 | 6.0% |
-| Excel | 10 | 5.5% |
-| Power BI | 7 | 3.8% |
-| Tableau | 2 | 1.1% |
+| Python | 30 | 8.6% |
+| SQL | 28 | 8.1% |
+| Excel | 10 | 2.9% |
+| Power BI | 8 | 2.3% |
+| R | 5 | 1.4% |
+| Tableau | 4 | 1.2% |
 
 ![Bar chart of skill mentions](skills.png)
 
 ## Limitations
 
 - Descriptions are cut off at 500 characters, so skills are likely undercounted.
-- One search term ("data analyst") on one date.
-- Simple word matching: "Excel" can also match the verb.
+- Reposts are matched on title and company, which may remove separate vacancies in different locations.
+- Spot-checking showed cut-off words being counted as "R". I fixed the pattern, which may also miss a real mention.
+- Results are a snapshot of two search terms, using the first 4 pages of each.
 
 ## How to run
 
-1. Install packages: `pip install -r requirements.txt`
-2. Add your Adzuna keys to a `.env` file as `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`.
-3. Run `python collect_adverts.py`
-4. In `analyse.py`, set the filename to the one just created, then run `python analyse.py`
+1. `pip install -r requirements.txt`
+2. Add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` to a `.env` file.
+3. `python collect_adverts.py`
+4. `python store.py`
+5. `python match_skills.py`
