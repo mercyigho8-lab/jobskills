@@ -4,11 +4,12 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 # 1. Open the file you saved
-with open("data/adverts_2026-12-31.json", encoding="utf-8") as file:
+with open("data/all_adverts_2026-12-31.json", encoding="utf-8") as file:
     data = json.load(file)
 
-# 2. Turn the adverts into a table
+# 2. Turn the adverts into a table and remove duplicates
 df = pd.DataFrame(data["results"])
+df = df.drop_duplicates(subset=["title", "description"])
 print("Rows:", len(df))
 print(df[["title", "created"]].head())
 
