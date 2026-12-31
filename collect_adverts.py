@@ -9,28 +9,29 @@ from dotenv import load_dotenv
 load_dotenv()
 jobs = {}
 
-# Ask for pages 1, 2, 3 and 4
-for page in range(1, 5):
-    response = requests.get(
-        f"https://api.adzuna.com/v1/api/jobs/gb/search/{page}",
-        params={
-            "app_id": os.getenv("ADZUNA_APP_ID"),
-            "app_key": os.getenv("ADZUNA_APP_KEY"),
-            "what": "data analyst",
-            "results_per_page": 50,
-            "content-type": "application/json",
-        },
-        timeout=30,
-    )
-    print("Page", page, "status:", response.status_code)
-    if not response.ok:
-        break
+# Outer loop: each job title. Inner loop: pages 1 to 4.
+for search in ["data analyst", "data scientist"]:
+    for page in range(1, 5):
+        response = requests.get(
+            f"https://api.adzuna.com/v1/api/jobs/gb/search/{page}",
+            params={
+                "app_id": os.getenv("ADZUNA_APP_ID"),
+                "app_key": os.getenv("ADZUNA_APP_KEY"),
+                "what": search,
+                "results_per_page": 50,
+                "content-type": "application/json",
+            },
+            timeout=30,
+        )
+        print(search, "page", page, "status:", response.status_code)
+        if not response.ok:
+            break
 
-    # Storing by ID means the same advert is only kept once
-    for job in response.json()["results"]:
-        jobs[job["id"]] = job
+        # Using the advert ID as the label keeps one copy of each
+        for job in response.json()["results"]:
+            jobs[job["id"]] = job
 
-    time.sleep(3)  # pause so we don't ask too quickly
+        time.sleep(3)  # pause between requests
 
 if not jobs:
     raise SystemExit("No adverts collected, so nothing was saved.")
