@@ -13,7 +13,7 @@ patterns = {
     "Excel": r"\bExcel\b",
     "Power BI": r"\bPower\s?BI\b",
     "Tableau": r"\bTableau\b",
-    "R": r"(?<![\w&])R(?![\w&'’-])",  # skips things like R&D
+    "R": r"(?<![\w&])R(?![\w&'’…-])",  # skips R&D and cut-off words like "r…"
 }
 
 text = df["title"] + " " + df["description"]
