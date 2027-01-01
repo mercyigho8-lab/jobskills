@@ -29,7 +29,7 @@ Which skills do UK data analyst and data scientist adverts mention?
 
 146 Scottish adverts and 368 from the rest of the UK.
 
-**Finding:** **Finding:** In these advert previews, Python and SQL were mentioned less often in Scotland than in the rest of the UK: Python in 4.1% of Scottish adverts against 8.2% elsewhere, and SQL in 1.4% against 7.6%. The Scottish figures rest on only 6 and 2 adverts, so treat this as an early pattern, not proof that Scottish employers ask for these skills less.
+**Finding:** In these advert previews, Python and SQL were mentioned less often in Scotland than in the rest of the UK: Python in 4.1% of Scottish adverts against 8.2% elsewhere, and SQL in 1.4% against 7.6%. The Scottish figures rest on only 6 and 2 adverts, so treat this as an early pattern, not proof that Scottish employers ask for these skills less.
 
 ![Dashboard comparing Scotland with the rest of the UK](dashboard.png)
 
@@ -47,3 +47,4 @@ Which skills do UK data analyst and data scientist adverts mention?
 3. `python collect_adverts.py`
 4. `python store.py`
 5. `python match_skills.py`
+6. `python -m streamlit run app.py`, `collect_scotland.py` needs to be run first.
