@@ -41,8 +41,8 @@ Which skills do UK data analyst and data scientist adverts mention?
 - Some adverts give no region, so a few Scottish ones may be counted in the rest of the UK.
 
 ## Future work
-- Future work: with permitted access to full adverts, check how often skills first appear after the opening 500 characters.
-- Future work: collect adverts weekly to explore the question: how does the share of data adverts mentioning each skill change over time?
+- With permitted access to full adverts, check how often skills first appear after the opening 500 characters.
+- Collect adverts weekly to explore the question: how does the share of data adverts mentioning each skill change over time?
 
 ## How to run
 
