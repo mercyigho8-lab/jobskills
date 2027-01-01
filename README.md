@@ -19,7 +19,7 @@ Which skills do UK data analyst and data scientist adverts mention?
 
 ## Limitations
 
-- Descriptions are cut off at 500 characters, so skills are likely undercounted.
+- Adzuna's search results give only the first 500 characters of each description. Skills listed later in an advert are missed, so the percentages are likely underestimates.
 - Reposts are matched on title and company, which may remove separate vacancies in different locations.
 - Spot-checking showed cut-off words being counted as "R". I fixed the pattern, which may also miss a real mention.
 - Results are a snapshot of two search terms, using the first 4 pages of each.
@@ -39,6 +39,10 @@ Which skills do UK data analyst and data scientist adverts mention?
 - Skills are compared as percentages of adverts in each group.
 - Small gaps may be chance: in the Scottish group, one advert is about 0.7 percentage points.
 - Some adverts give no region, so a few Scottish ones may be counted in the rest of the UK.
+
+## Future work
+- Future work: with permitted access to full adverts, check how often skills first appear after the opening 500 characters.
+- Future work: collect adverts weekly to explore the question: how does the share of data adverts mentioning each skill change over time?
 
 ## How to run
 
