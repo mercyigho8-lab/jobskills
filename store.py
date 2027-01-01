@@ -4,43 +4,37 @@ import sqlite3
 
 import pandas as pd
 
-# Open the newest collection file
 latest = sorted(glob.glob("data/all_adverts_*.json"))[-1]
 with open(latest, encoding="utf-8") as file:
     data = json.load(file)
 
-# Keep only the details we need
 rows = []
 for job in data["results"]:
+    area = job.get("location", {}).get("area", [])
     rows.append({
         "id": job["id"],
         "title": job["title"],
         "company": job.get("company", {}).get("display_name", ""),
         "location": job.get("location", {}).get("display_name", ""),
+        "region": area[1] if len(area) > 1 else "Unknown",
+        "category": job.get("category", {}).get("label", ""),
+        "salary_min": job.get("salary_min"),
+        "salary_max": job.get("salary_max"),
+        "salary_predicted": str(job.get("salary_is_predicted", "")),
         "created": job["created"],
         "description": job["description"],
     })
-df = pd.DataFrame(rows)
-print("Loaded:", len(df))
 
-# 1. Remove repeated IDs
-df = df.drop_duplicates(subset="id")
-print("After removing repeated IDs:", len(df))
-
-# 2. Find reposts: same title and company, keeping the newest
+df = pd.DataFrame(rows).drop_duplicates(subset="id")
 df = df.sort_values("created", ascending=False)
-same = pd.DataFrame({
-    "title": df["title"].str.lower().str.strip(),
-    "company": df["company"].str.lower().str.strip(),
-})
-repost = same.duplicated() & (same["company"] != "")
-print("Reposts found:", repost.sum())
-print(df[repost][["title", "company", "location"]].head(10))
-df = df[~repost]
+repeat = df.duplicated(subset=["title", "company", "location"])
+df = df[~(repeat & (df["company"] != ""))]
 
-# 3. Save to a SQLite database
 connection = sqlite3.connect("data/jobs.db")
 df.to_sql("jobs", connection, if_exists="replace", index=False)
-total = connection.execute("SELECT COUNT(*) FROM jobs").fetchone()[0]
 connection.close()
-print("Rows in database:", total)
+
+print("Jobs saved:", len(df))
+print(df["region"].value_counts())
+stated = df["salary_min"].notna() & (df["salary_predicted"] != "1")
+print("Adverts with a non-estimated salary:", stated.sum())

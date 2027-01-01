@@ -6,14 +6,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-PATTERNS = {
-    "Python": r"\bPython\b",
-    "SQL": r"\bSQL\b",
-    "Excel": r"\bExcel\b",
-    "Power BI": r"\bPower\s?BI\b",
-    "Tableau": r"\bTableau\b",
-    "R": r"(?<![\w&])R(?![\w&'’…-])",
-}
+from skills import PATTERNS
+
 
 # Open the newest file that matches a name pattern
 def load(pattern):
@@ -31,6 +25,7 @@ def load(pattern):
         "description": j["description"],
     } for j in jobs])
 
+
 scotland = load("data/scotland_adverts_*.json")
 uk = load("data/all_adverts_*.json")
 
@@ -46,7 +41,6 @@ text = df["title"] + " " + df["description"]
 for skill, pattern in PATTERNS.items():
     df[skill] = text.str.contains(pattern, flags=re.IGNORECASE)
 
-# The page
 st.title("UK data jobs: Scotland vs the rest")
 role = st.selectbox("Role", ["All", "Analyst", "Scientist"])
 if role != "All":
@@ -67,7 +61,6 @@ st.write(paid.groupby("group")["salary"].agg(["count", "median"]))
 
 st.caption("Descriptions are cut off at 500 characters. Estimated salaries are excluded. "
            "The two groups were collected with separate searches.")
-
 
 st.subheader("Skills gap")
 mine = st.multiselect("Skills you already have", list(PATTERNS))
