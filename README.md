@@ -23,6 +23,20 @@ Which skills do UK data analyst and data scientist adverts mention?
 - Reposts are matched on title and company, which may remove separate vacancies in different locations.
 - Spot-checking showed cut-off words being counted as "R". I fixed the pattern, which may also miss a real mention.
 - Results are a snapshot of two search terms, using the first 4 pages of each.
+- Hand check of 30 adverts: after correcting labelling slips, the code agreed with my labels for Python, SQL and Excel. Power BI, Tableau and R did not appear in the sample, so they are untested.
+
+## Scotland vs the rest of the UK (collected 31 December 2026 and 1 January 2027)
+
+146 Scottish adverts and 368 from the rest of the UK.
+
+**Finding:** **Finding:** In these advert previews, Python and SQL were mentioned less often in Scotland than in the rest of the UK: Python in 4.1% of Scottish adverts against 8.2% elsewhere, and SQL in 1.4% against 7.6%. The Scottish figures rest on only 6 and 2 adverts, so treat this as an early pattern, not proof that Scottish employers ask for these skills less.
+
+**Reading this comparison**
+
+- Group sizes reflect how the adverts were collected (separate searches, with page limits), not the size of each job market.
+- Skills are compared as percentages of adverts in each group.
+- Small gaps may be chance: in the Scottish group, one advert is about 0.7 percentage points.
+- Some adverts give no region, so a few Scottish ones may be counted in the rest of the UK.
 
 ## How to run
 
