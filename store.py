@@ -4,12 +4,13 @@ import sqlite3
 
 import pandas as pd
 
-latest = sorted(glob.glob("data/all_adverts_*.json"))[-1]
-with open(latest, encoding="utf-8") as file:
-    data = json.load(file)
+jobs = []
+for name in sorted(glob.glob("data/all_adverts_*.json")):
+    with open(name, encoding="utf-8") as file:
+        jobs += json.load(file)["results"]
 
 rows = []
-for job in data["results"]:
+for job in jobs:
     area = job.get("location", {}).get("area", [])
     rows.append({
         "id": job["id"],
