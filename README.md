@@ -49,6 +49,9 @@ Which skills do UK data analyst and data scientist adverts mention?
 1. `pip install -r requirements.txt`
 2. Add `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` to a `.env` file.
 3. `python collect_adverts.py`
-4. `python store.py`
-5. `python match_skills.py`
-6. `python -m streamlit run app.py`, `collect_scotland.py` needs to be run first.
+4. `python collect_scotland.py`
+5. `python store.py`
+6. `python match_skills.py`
+7. `python -m streamlit run app.py`
+
+*Earlier analysis: reposts were matched on title and company only. The current code also uses location, so its counts differ.*
