@@ -67,3 +67,18 @@ st.write(paid.groupby("group")["salary"].agg(["count", "median"]))
 
 st.caption("Descriptions are cut off at 500 characters. Estimated salaries are excluded. "
            "The two groups were collected with separate searches.")
+
+
+st.subheader("Skills gap")
+mine = st.multiselect("Skills you already have", list(PATTERNS))
+place = st.radio("Where do you want to work?", ["Scotland", "Rest of UK"])
+
+missing = [skill for skill in PATTERNS if skill not in mine]
+if missing:
+    gap = df[df["group"] == place][missing].mean() * 100
+    st.write("Skills you haven't ticked, by % of adverts mentioning them")
+    st.dataframe(gap.round(1).sort_values(ascending=False).rename("% of adverts"))
+else:
+    st.success("You've ticked all six skills.")
+
+st.caption("A guide only: adverts are cut off, and a mention doesn't mean a skill is required.")
