@@ -3,6 +3,7 @@
 Which skills do UK data analyst and data scientist adverts mention?
 
 ## Results (Adzuna API, collected 31 December 2026)
+*Earlier analysis: reposts were matched on title and company only. The current code also uses location, so its counts differ.*
 
 400 adverts collected, 347 after removing reposts.
 
@@ -23,7 +24,7 @@ Which skills do UK data analyst and data scientist adverts mention?
 - Reposts are matched on title and company, which may remove separate vacancies in different locations.
 - Spot-checking showed cut-off words being counted as "R". I fixed the pattern, which may also miss a real mention.
 - Results are a snapshot of two search terms, using the first 4 pages of each.
-- Hand check of 30 adverts: after correcting labelling slips, the code agreed with my labels for Python, SQL and Excel. Power BI, Tableau and R did not appear in the sample, so they are untested.
+- Hand check of 50 adverts: precision, recall and F1 were 1.00 for all six skills after I corrected my own labelling slips. Each skill appeared in only 1 to 6 of the 50 adverts (Power BI, Tableau and R once each), so the scores are indicative only. The matching
 
 ## Scotland vs the rest of the UK (collected 31 December 2026 and 1 January 2027)
 
@@ -54,4 +55,3 @@ Which skills do UK data analyst and data scientist adverts mention?
 6. `python match_skills.py`
 7. `python -m streamlit run app.py`
 
-*Earlier analysis: reposts were matched on title and company only. The current code also uses location, so its counts differ.*
